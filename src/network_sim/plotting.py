@@ -68,3 +68,32 @@ def plot_delivery_summary(summary: pd.DataFrame, output_path: Path) -> None:
     fig.tight_layout()
     fig.savefig(output_path, dpi=160)
     plt.close(fig)
+
+
+def plot_optimization_before_after(summary: pd.DataFrame, output_path: Path) -> None:
+    """Create a before/after chart for the optimization add-on."""
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    labels = [
+        "Before upgrades" if row.scenario == "before_upgrade" else "After upgrades"
+        for row in summary.itertuples()
+    ]
+    x_positions = range(len(labels))
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+    axes[0].bar(x_positions, summary["drop_rate_percent"], color="#b94a48")
+    axes[0].set_title("Drop Rate")
+    axes[0].set_ylabel("Dropped messages (%)")
+    axes[0].set_xticks(list(x_positions), labels)
+    axes[0].grid(axis="y", alpha=0.25)
+
+    axes[1].bar(x_positions, summary["p95_latency_ms"], color="#2f6f9f")
+    axes[1].set_title("P95 Latency")
+    axes[1].set_ylabel("Latency (ms)")
+    axes[1].set_xticks(list(x_positions), labels)
+    axes[1].grid(axis="y", alpha=0.25)
+
+    fig.suptitle("Adaptive Failure Scenario Before and After Link Upgrades")
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=160)
+    plt.close(fig)

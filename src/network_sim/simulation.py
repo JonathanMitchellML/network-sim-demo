@@ -74,7 +74,7 @@ class NetworkSimulation:
     def _edge_key(u: str, v: str) -> tuple[str, str]:
         return tuple(sorted((u, v)))
 
-    def run(self, until: float = 1300.0) -> list[Message]:
+    def run(self, until: float = 3000.0) -> list[Message]:
         for index, source in enumerate(edge_nodes(self.graph)):
             self.env.process(self._message_generator(source, initial_delay=index * 2.0))
         if self.scenario == "failure":

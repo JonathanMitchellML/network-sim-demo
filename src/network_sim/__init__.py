@@ -2,6 +2,7 @@
 
 __all__ = [
     "metrics",
+    "optimization",
     "plotting",
     "routing",
     "simulation",

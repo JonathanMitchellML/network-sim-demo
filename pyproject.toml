@@ -17,6 +17,7 @@ dependencies = [
   "simpy",
   "pandas",
   "matplotlib",
+  "pulp",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,5 @@
+policy,scenario,generated,delivered,dropped,drop_rate_percent,mean_latency_ms,p95_latency_ms
+adaptive,failure,302,301,1,0.33,285.59,1234.9
+static,failure,302,118,184,60.93,71.29,108.0
+adaptive,normal,302,302,0,0.0,43.69,83.95
+static,normal,302,302,0,0.0,132.78,222.03

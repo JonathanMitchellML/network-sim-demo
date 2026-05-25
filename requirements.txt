@@ -1,0 +1,5 @@
+networkx
+simpy
+pandas
+matplotlib
+pytest
